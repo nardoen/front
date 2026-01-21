@@ -18,6 +18,7 @@ const CartModal = () => {
   const { isLoggedIn, login } = useAuth();
   const { isOffDay, getOffDayDates } = useOffDay();
   const { menuItems, loading: itemsLoading, error: itemsError } = useItems();
+  const [deliveryTime, setDeliveryTime] = useState('18:00');
   const navigate = useNavigate();
   
   // Set default delivery date to tomorrow if not already set when cart opens
@@ -47,8 +48,9 @@ const CartModal = () => {
 
   // Helper function to handle payment start requests
   const startPayment = async (data) => {
-    const deliveryDateString = format(deliveryDate, 'yyyy-MM-dd');
-    const payload = { ...data, deliveryDate: deliveryDateString };
+    const datePart = format(deliveryDate, 'yyyy-MM-dd');
+    const deliveryDateTime = `${datePart} ${deliveryTime}:00`;
+    const payload = { ...data, deliveryDate: deliveryDateTime, };
     try {
       return await authAxios.post('/api/payment/start/', payload);
     } catch (error) {
@@ -255,33 +257,45 @@ const CartModal = () => {
             {/* Price Section */}
             <div className="cart-modal-footer">
               <div className="cart-total">Totaal: €{cartTotal}</div>
-              <div
-                className="date-picker-container"
-                style={{ marginBottom: '1rem', textAlign: 'left' }}
-              >
-                <label
-                  style={{
-                    fontWeight: 'bold',
-                    marginBottom: '0.5rem',
-                    display: 'block',
-                  }}
-                >
-                  Afhaaldatum (om 18:00 uur)
-                </label>
-                <DatePicker
-                  key={isCartOpen}
-                  selected={deliveryDate}
-                  onChange={updateOrderDeliveryDate}
-                  minDate={getMinDate()}
-                  excludeDates={getOffDayDates()}
-                  dateFormat="d MMMM yyyy"
-                  className="form-control beautiful-datepicker"
-                  placeholderText="Selecteer een afhaaldatum (verplicht)"
-                  openToDate={getMinDate()}
-                  filterDate={(date) => !isOffDay(date)}
-                  required
-                />
-              </div>
+             <div className="date-picker-container" style={{ marginBottom: '1rem', textAlign: 'left' }}>
+                    <label className="cart-pickup-date-time-label">
+                      Afhaaldatum en tijd
+                    </label>
+
+                    <div className="cart-pickup-date-div">
+                      {/* Date Selection */}
+                      <div className="cart-pickup-date-field">
+                        <DatePicker
+                          key={isCartOpen}
+                          selected={deliveryDate}
+                          onChange={updateOrderDeliveryDate}
+                          minDate={getMinDate()}
+                          excludeDates={getOffDayDates()}
+                          dateFormat="d MMMM yyyy"
+                          className="form-control beautiful-datepicker"
+                          placeholderText="Selecteer datum"
+                          openToDate={getMinDate()}
+                          filterDate={(date) => !isOffDay(date)}
+                          required
+                          // Ensure the datepicker input takes full width of its small container
+                          wrapperClassName="datePickerWrapper"
+                        />
+                      </div>
+
+                      {/*    */}
+                      <div className="cart-pickup-time-field">
+                        <select
+                          value={deliveryTime}
+                          onChange={(e) => setDeliveryTime(e.target.value)}
+                          required
+                        >
+                          <option value="18:00">18:00 uur</option>
+                          <option value="17:30">17:30 uur</option>
+                          <option value="17:00">17:00 uur</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
               <button className="checkout-button" onClick={handleCheckout}>Ga verder naar Betaling</button>
               {/* Display checkoutError below the button if it exists */}
               {checkoutError && (

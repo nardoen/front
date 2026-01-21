@@ -75,7 +75,7 @@ function Footer() {
                             <a href={footerInfo.instagram_url} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
                                 <FaInstagram size={22} />
                             </a>
-                            <a href={`https://wa.me/31${footerInfo.whatsapp_number.replace(/[^0-9]/g, '').slice(1)}`} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><FaWhatsapp size={22} /></a>
+                            <a href={`https://wa.me/${footerInfo.whatsapp_number}`} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><FaWhatsapp size={22} /></a>
                         </div>
                     </Col>
                     
