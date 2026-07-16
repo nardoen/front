@@ -33,9 +33,7 @@ function HowItWorks() {
                         </div>
                         <h4 className="step-title">2. Bestellen</h4>
                         <p className="step-description">
-                            Let op! <br />
-                            Ma-do besteld vóór 24:00 uur: afhalen de dag erna. <br />
-                            Vr-zo besteld vóór 12:00 uur: afhalen op dezelfde dag
+                            Je kunt je bestelling op dezelfde dag op het door jou gekozen tijdstip afhalen, mits je deze vóór 12.00 uur hebt geplaatst.
                         </p>
                     </Col>
 

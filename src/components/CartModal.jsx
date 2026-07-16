@@ -21,9 +21,6 @@ const CartModal = () => {
   const [deliveryTime, setDeliveryTime] = useState('18:00');
   const navigate = useNavigate();
   
-  // Set default delivery date to tomorrow if not already set when cart opens
-  // Removed auto-setting to let user choose manually
-  
   // Add useEffect to dynamically update off-day dates when the modal is toggled
   React.useEffect(() => {
     if (isCartOpen) {

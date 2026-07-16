@@ -16,12 +16,8 @@ const getMinDate = () => {
   const hour = amsterdamTime.getHours();
   let minDate = new Date(amsterdamTime);
 
-  if (day >= 1 && day <= 4) { // Mon-Thu: always next day
+  if (hour >= 12) {
     minDate = addDays(minDate, 1);
-  } else { // Fri-Sun: if before 12:00, same day; else next day
-    if (hour >= 12) {
-      minDate = addDays(minDate, 1);
-    }
   }
 
   // Set to start of day
